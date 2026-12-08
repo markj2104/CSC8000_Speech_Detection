@@ -12,13 +12,21 @@ spoofed speech. I also tested MP3 compression at 64 and 32 kbps.
 3. On this GitHub page, choose **Code > Download ZIP**, then extract the ZIP.
 4. In VS Code, choose **File > Open Folder** and open the extracted folder containing
    `environment.yml`, `notebooks`, and `data`. Do not open the ZIP itself.
-5. Open **Anaconda Prompt (Miniconda)** from the Windows Start menu. Type `cd` followed
-   by the project folder path in quotes. For example:
+5. In VS Code, choose **Terminal > New Terminal**. Run `conda --version` to check
+   that Conda is available. If `conda` is not recognized, use **Anaconda Prompt
+   (Miniconda)** from the Windows Start menu instead.
+6. Make sure the terminal is in the folder containing `environment.yml`. In the
+   VS Code PowerShell terminal, run `Get-Item environment.yml` to check. If the file
+   is not found, open the correct folder or use `cd` to enter it. ZIP extraction
+   may create an extra folder with the same name.
 
-```text
-cd /d "C:\Users\YourName\Downloads\CSC8000_Speech_Detection-main"
+For example, in the VS Code PowerShell terminal:
+
+```powershell
+cd "C:\Users\YourName\Downloads\CSC8000_Speech_Detection-main"
 ```
 
+In Anaconda Prompt, use `cd /d "your project folder path"` instead.
 Use your actual extracted folder path. Run the commands below **one at a time**,
 wait for each to finish, and stop if one reports an error. Conda may ask you to
 review its channel terms or confirm package installation.
