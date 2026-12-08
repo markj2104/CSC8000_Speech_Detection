@@ -5,18 +5,66 @@ Mark Jachura, CSC 8000, Villanova University
 I compared RMS/MFCC features with Wav2Vec 2.0 embeddings to detect genuine and
 spoofed speech. I also tested MP3 compression at 64 and 32 kbps.
 
-## Run the final analysis
+## Before running the code (Windows)
 
-Create the environment from a terminal in this project folder:
+1. Install **Miniconda** and **Visual Studio Code** if they are not already installed.
+2. In VS Code, open Extensions and install **Python** and **Jupyter**, both from Microsoft.
+3. On this GitHub page, choose **Code > Download ZIP**, then extract the ZIP.
+4. In VS Code, choose **File > Open Folder** and open the extracted folder containing
+   `environment.yml`, `notebooks`, and `data`. Do not open the ZIP itself.
+5. Open **Anaconda Prompt (Miniconda)** from the Windows Start menu. Type `cd` followed
+   by the project folder path in quotes. For example:
 
 ```text
-conda env create -f environment.yml
+cd /d "C:\Users\YourName\Downloads\CSC8000_Speech_Detection-main"
+```
+
+Use your actual extracted folder path. Run the commands below **one at a time**,
+wait for each to finish, and stop if one reports an error. Conda may ask you to
+review its channel terms or confirm package installation.
+
+## Run the final analysis
+
+First create the Python environment with a compatible Windows DLL package:
+
+```text
+conda create -n csc8000-speech --override-channels -c defaults python=3.9.25 libffi=3.4.4 pip
 conda activate csc8000-speech
+python -c "import ctypes; print('ctypes works')"
+```
+
+The last command should print **ctypes works**. The libffi version above avoids
+an incompatible DLL combination encountered during Windows setup.
+
+Then install the project packages and register the notebook kernel:
+
+```text
+conda env update -n csc8000-speech -f environment.yml
+python -m pip check
 python -m ipykernel install --user --name csc8000-speech --display-name "CSC 8000 Speech"
 ```
 
+Wait for the package installation to finish successfully. The final command
+should report **Installed kernelspec csc8000-speech**.
+
+If the environment already exists, skip the create command. If it has the
+ctypes DLL error, run this repair before installing the project packages:
+
+```text
+conda install -n csc8000-speech --override-channels -c defaults libffi=3.4.4
+```
+
+Deleting a downloaded project folder does **not** delete its Conda environment.
+To test installation again without changing a working environment, use
+`csc8000-speech-test` instead of `csc8000-speech` in every command above,
+and use **CSC 8000 Speech Test** for the display name. Choose that test kernel
+when running the notebooks.
+
+
 Open these notebooks in VS Code or Jupyter, select **CSC 8000 Speech**, and run
-each from top to bottom in this order:
+each from top to bottom in this order using **Run All**. If the kernel is not
+listed immediately, choose **Select Another Kernel > Python Environments** and
+select the csc8000-speech environment:
 
 1. `notebooks/01_data_overview.ipynb` - Check the data and calculate summaries.
 2. `notebooks/02_traditional.ipynb` - Train and test the RMS/MFCC models.
