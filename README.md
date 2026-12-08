@@ -78,3 +78,6 @@ notebook 05 recreates them. The retained Wav2Vec MP3s are supplied unchanged.
   comparison files in `results/reference`.
 
 Data source and license information: [data/README.md](data/README.md).
+
+
+Download the exact audio files: [CSC8000_Exact_Audio.zip](https://github.com/markj2104/CSC8000_Speech_Detection/releases/download/v1.0/CSC8000_Exact_Audio.zip).
