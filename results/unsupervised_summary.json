@@ -1,0 +1,9 @@
+{
+  "adjusted_rand_index": 0.0015264037323810286,
+  "explained_variance_ratio": [
+    0.23033221887874356,
+    0.11558731872904529
+  ],
+  "fit_scope": "all 4000 records; 14 standardized features; exploratory only",
+  "note": "Cluster IDs and PCA signs are arbitrary, not speech labels."
+}

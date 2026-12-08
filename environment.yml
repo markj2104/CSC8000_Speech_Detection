@@ -1,0 +1,18 @@
+name: csc8000-speech
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9.25
+  - pip
+  - pip:
+      - numpy==1.23.5
+      - pandas==1.5.3
+      - scipy==1.13.1
+      - scikit-learn==1.2.2
+      - matplotlib==3.6.3
+      - joblib==1.5.3
+      - ipykernel==6.31.0
+      - matplotlib-inline==0.1.6
+      - torch==1.13.1
+      - torchaudio==0.13.1
+      - soundfile==0.11.0

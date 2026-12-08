@@ -1,0 +1,13 @@
+data/raw/
+data/model_cache/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+results/.matplotlib/
+results/audio_smoke/
+results/encoded_traditional/
+*.zip
+*.tar
+*.tar.gz
+*.pth
+*.pt
