@@ -5,74 +5,64 @@ Mark Jachura, CSC 8000, Villanova University
 I compared RMS/MFCC features with Wav2Vec 2.0 embeddings to detect genuine and
 spoofed speech. I also tested MP3 compression at 64 and 32 kbps.
 
-## Before running the code (Windows)
+## Set up the project on Windows
 
-1. Install **Miniconda** and **Visual Studio Code** if they are not already installed.
-2. In VS Code, open Extensions and install **Python** and **Jupyter**, both from Microsoft.
-3. On this GitHub page, choose **Code > Download ZIP**, then extract the ZIP.
-4. In VS Code, choose **File > Open Folder** and open the extracted folder containing
-   `environment.yml`, `notebooks`, and `data`. Do not open the ZIP itself.
-5. In VS Code, choose **Terminal > New Terminal**. Run `conda --version` to check
-   that Conda is available. If `conda` is not recognized, use **Anaconda Prompt
-   (Miniconda)** from the Windows Start menu instead.
-6. Make sure the terminal is in the folder containing `environment.yml`. In the
-   VS Code PowerShell terminal, run `Get-Item environment.yml` to check. If the file
-   is not found, open the correct folder or use `cd` to enter it. ZIP extraction
-   may create an extra folder with the same name.
+1. Download and run the [Miniconda Windows installer](https://www.anaconda.com/docs/getting-started/miniconda/install#windows-installation). If prompted, choose **Just Me** and keep the default options.
+2. Install **Visual Studio Code** and add Microsoft's **Python** and **Jupyter** extensions.
+3. On this GitHub page, choose **Code > Download ZIP**, then right-click the downloaded ZIP and choose **Extract All**.
+4. Open **Anaconda Prompt (Miniconda)** from the Windows Start menu. Run the setup commands below in that prompt. Run each command on its own line and wait for it to finish.
 
-For example, in the VS Code PowerShell terminal:
+### Find the extracted project folder
 
-```powershell
-cd "C:\Users\YourName\Downloads\CSC8000_Speech_Detection-main"
+```bat
+conda --version
+cd /d "%USERPROFILE%\Downloads\CSC8000_Speech_Detection-main"
+dir environment.yml
 ```
 
-In Anaconda Prompt, use `cd /d "your project folder path"` instead.
-Use your actual extracted folder path. Run the commands below **one at a time**,
-wait for each to finish, and stop if one reports an error. Conda may ask you to
-review its channel terms or confirm package installation.
+The first command should print the Conda version. If you extracted the ZIP elsewhere, use that path in the cd command. If dir reports **File Not Found**, search Downloads from Anaconda Prompt:
 
-## Run the final analysis
+```bat
+dir /s /b "%USERPROFILE%\Downloads\environment.yml"
+```
 
-First create the Python environment with a compatible Windows DLL package:
+Use `cd /d` with the quoted folder path from the search result, leaving off the final `\environment.yml`. ZIP extraction can create a second CSC8000_Speech_Detection-main folder inside the first. Run `dir environment.yml` again and continue once it lists the file.
 
-```text
+### Create the environment and register the notebook kernel
+
+```bat
 conda create -n csc8000-speech --override-channels -c defaults python=3.9.25 libffi=3.4.4 pip
 conda activate csc8000-speech
 python -c "import ctypes; print('ctypes works')"
 ```
 
-The last command should print **ctypes works**. The libffi version above avoids
-an incompatible DLL combination encountered during Windows setup.
+If Conda asks **Proceed ([y]/n)?**, type **y** and press Enter. After activation, the prompt should start with **(csc8000-speech)**. The last command should print **ctypes works**. The libffi pin avoids a Windows DLL error encountered during setup.
 
-Then install the project packages and register the notebook kernel:
+In the same activated Anaconda Prompt, install the project dependencies (including `ipykernel`), check them, and register the kernel:
 
-```text
+```bat
 conda env update -n csc8000-speech -f environment.yml
 python -m pip check
 python -m ipykernel install --user --name csc8000-speech --display-name "CSC 8000 Speech"
 ```
 
-Wait for the package installation to finish successfully. The final command
-should report **Installed kernelspec csc8000-speech**.
+Proceed after `pip check` reports **No broken requirements found** and the kernel registration reports **Installed kernelspec csc8000-speech**.
 
-If the environment already exists, skip the create command. If it has the
-ctypes DLL error, run this repair before installing the project packages:
+If the environment already exists, start with `conda activate csc8000-speech`. If the ctypes check reports a DLL error, install the pinned libffi version and repeat the check before continuing.
 
-```text
+```bat
 conda install -n csc8000-speech --override-channels -c defaults libffi=3.4.4
 ```
 
-Deleting a downloaded project folder does **not** delete its Conda environment.
-To test installation again without changing a working environment, use
-`csc8000-speech-test` instead of `csc8000-speech` in every command above,
-and use **CSC 8000 Speech Test** for the display name. Choose that test kernel
-when running the notebooks.
+Conda environments are stored separately from the extracted project. To repeat setup alongside a working installation, substitute `csc8000-speech-test` for `csc8000-speech` throughout these commands and use **CSC 8000 Speech Test** as the display name and notebook kernel.
 
+## Run the final analysis in VS Code
 
-Open these notebooks in VS Code or Jupyter, select **CSC 8000 Speech**, and run
-each from top to bottom in this order using **Run All**. If the kernel is not
-listed immediately, choose **Select Another Kernel > Python Environments** and
-select the csc8000-speech environment:
+Use **File > Open Folder** to open the same folder where `dir environment.yml` succeeded. Open the first notebook and use **Select Kernel** in the top right to choose **CSC 8000 Speech**. If VS Code was already open during registration, close and reopen it to refresh the kernel list.
+
+If VS Code asks for `ipykernel`, return to Anaconda Prompt, activate `csc8000-speech`, and rerun the dependency installation and kernel registration above. A kernel registered from an unactivated terminal can point to a different Python installation. All Conda commands for this guide run in Anaconda Prompt. VS Code's PowerShell terminal is optional for running the notebooks.
+
+Select **CSC 8000 Speech** in each notebook and use **Run All** in this order:
 
 1. `notebooks/01_data_overview.ipynb` - Check the data and calculate summaries.
 2. `notebooks/02_traditional.ipynb` - Train and test the RMS/MFCC models.
